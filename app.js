@@ -10,8 +10,87 @@ const showResults = document.querySelector("#show-results");
 const episodesSection = document.querySelector("#episodes-section");
 const episodesHeading = document.querySelector("#episodes-heading");
 const episodeSeasons = document.querySelector("#episode-seasons");
+const searchTab = document.querySelector("#search-tab");
+const favoritesTab = document.querySelector("#favorites-tab");
+const searchPanel = document.querySelector("#search-panel");
+const favoritesPanel = document.querySelector("#favorites-panel");
+const favoritesCount = document.querySelector("#favorites-count");
+const favoriteResults = document.querySelector("#favorite-results");
+const emptyFavorites = document.querySelector("#empty-favorites");
+const FAVORITES_KEY = "tvmaze-favorite-shows";
 
 let activeRequest;
+let favorites = [];
+
+// Favoriten bleiben im Browser gespeichert und sind nicht an ein Benutzerkonto gebunden.
+try {
+  const savedFavorites = localStorage.getItem(FAVORITES_KEY);
+  if (savedFavorites) {
+    const parsedFavorites = JSON.parse(savedFavorites);
+    if (!Array.isArray(parsedFavorites)) {
+      throw new Error("Die gespeicherten Favoriten haben ein ungültiges Format.");
+    }
+    favorites = parsedFavorites.filter((show) =>
+      Number.isInteger(show.id) && typeof show.name === "string"
+    );
+  }
+} catch (error) {
+  statusMessage.textContent = "Deine Favoriten konnten nicht aus dem Browserspeicher geladen werden.";
+}
+
+updateFavoritesView();
+
+searchTab.addEventListener("click", () => setActiveTab("search"));
+favoritesTab.addEventListener("click", () => setActiveTab("favorites"));
+
+// Die Tabs lassen sich auch mit den Pfeiltasten der Tastatur bedienen.
+document.querySelector(".tabs").addEventListener("keydown", (event) => {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+
+  const tabs = [searchTab, favoritesTab];
+  const currentIndex = tabs.indexOf(document.activeElement);
+  const nextIndex = event.key === "Home" ? 0
+    : event.key === "End" ? tabs.length - 1
+      : (currentIndex + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+  tabs[nextIndex].focus();
+  tabs[nextIndex].click();
+});
+
+function setActiveTab(tabName) {
+  const isFavorites = tabName === "favorites";
+  searchTab.setAttribute("aria-selected", String(!isFavorites));
+  searchTab.tabIndex = isFavorites ? -1 : 0;
+  favoritesTab.setAttribute("aria-selected", String(isFavorites));
+  favoritesTab.tabIndex = isFavorites ? 0 : -1;
+  searchPanel.hidden = isFavorites;
+  favoritesPanel.hidden = !isFavorites;
+  if (isFavorites) renderFavorites();
+}
+
+function updateFavoritesView() {
+  favoritesCount.textContent = String(favorites.length);
+  renderFavorites();
+}
+
+function renderFavorites() {
+  emptyFavorites.hidden = favorites.length > 0;
+  favoriteResults.replaceChildren(...favorites.map((show) => createShowCard(show, true)));
+}
+
+function saveFavorites(nextFavorites) {
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(nextFavorites));
+    favorites = nextFavorites;
+    updateFavoritesView();
+    renderShowsFromCurrentSearch();
+    statusMessage.textContent = "";
+    return true;
+  } catch (error) {
+    statusMessage.textContent = "Deine Favoriten konnten nicht gespeichert werden. Prüfe bitte die Browserspeicher-Einstellungen.";
+    return false;
+  }
+}
 
 // Macht beim Anzeigen neuer Ergebnisse vorherige Netzwerkanfragen ungültig.
 function startRequest() {
@@ -44,6 +123,7 @@ searchForm.addEventListener("submit", async (event) => {
   }
 
   const request = startRequest();
+  currentSearchShows = [];
   showResults.replaceChildren();
   resultsSection.hidden = true;
   episodesSection.hidden = true;
@@ -54,10 +134,12 @@ searchForm.addEventListener("submit", async (event) => {
     if (request !== activeRequest) return;
 
     if (matches.length === 0) {
+      currentSearchShows = [];
       setLoading(false, `Für „${query}“ wurde keine Serie gefunden. Bitte versuche einen anderen Namen.`);
       return;
     }
 
+    currentSearchShows = matches.map(({ show }) => show);
     setLoading(false, `${matches.length} ${matches.length === 1 ? "Serie gefunden" : "Serien gefunden"} – bitte wähle eine aus.`);
     renderShows(matches);
   } catch (error) {
@@ -69,44 +151,87 @@ searchForm.addEventListener("submit", async (event) => {
 });
 
 function renderShows(matches) {
-  const cards = matches.map(({ show }) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "show-card";
-    button.addEventListener("click", () => loadEpisodes(show));
-
-    const poster = document.createElement("img");
-    poster.className = "show-poster";
-    if (show.image?.medium) {
-      poster.alt = `Poster von ${show.name}`;
-      poster.src = show.image.medium;
-      poster.addEventListener("error", () => {
-        poster.hidden = true;
-      }, { once: true });
-    } else {
-      poster.hidden = true;
-      poster.alt = "";
-    }
-
-    const info = document.createElement("span");
-    info.className = "show-info";
-
-    const title = document.createElement("strong");
-    title.textContent = show.name || "Unbekannte Serie";
-
-    const year = document.createElement("span");
-    year.textContent = show.premiered
-      ? `Erscheinungsjahr: ${show.premiered.slice(0, 4)}`
-      : "Erscheinungsjahr unbekannt";
-
-    info.append(title, year);
-    button.append(poster, info);
-    return button;
-  });
-
-  showResults.replaceChildren(...cards);
+  showResults.replaceChildren(...matches.map(({ show }) => createShowCard(show)));
   resultsSection.hidden = false;
 }
+
+function createShowCard(show, canRemove = false) {
+  const card = document.createElement("article");
+  card.className = "show-card";
+
+  const selectButton = document.createElement("button");
+  selectButton.type = "button";
+  selectButton.className = "show-select";
+  selectButton.setAttribute("aria-label", `Episoden von ${show.name} anzeigen`);
+  selectButton.addEventListener("click", () => {
+    setActiveTab("search");
+    loadEpisodes(show);
+  });
+
+  const poster = document.createElement("img");
+  poster.className = "show-poster";
+  if (show.image?.medium) {
+    poster.alt = `Poster von ${show.name}`;
+    poster.src = show.image.medium;
+    poster.addEventListener("error", () => {
+      poster.hidden = true;
+    }, { once: true });
+  } else {
+    poster.hidden = true;
+    poster.alt = "";
+  }
+
+  const info = document.createElement("span");
+  info.className = "show-info";
+
+  const title = document.createElement("strong");
+  title.textContent = show.name || "Unbekannte Serie";
+
+  const year = document.createElement("span");
+  year.textContent = show.premiered
+    ? `Erscheinungsjahr: ${show.premiered.slice(0, 4)}`
+    : "Erscheinungsjahr unbekannt";
+
+  info.append(title, year);
+  selectButton.append(poster, info);
+
+  const favoriteButton = document.createElement("button");
+  favoriteButton.type = "button";
+  favoriteButton.className = "favorite-toggle";
+  favoriteButton.textContent = canRemove ? "Entfernen" : isFavorite(show.id) ? "♥ Gespeichert" : "♡ Favorit";
+  favoriteButton.setAttribute(
+    "aria-label",
+    canRemove ? `${show.name} aus Favoriten entfernen`
+      : isFavorite(show.id) ? `${show.name} aus Favoriten entfernen`
+        : `${show.name} zu Favoriten hinzufügen`
+  );
+  favoriteButton.addEventListener("click", () => toggleFavorite(show));
+
+  card.append(selectButton, favoriteButton);
+  return card;
+}
+
+function isFavorite(showId) {
+  return favorites.some((favorite) => favorite.id === showId);
+}
+
+function toggleFavorite(show) {
+  const nextFavorites = isFavorite(show.id)
+    ? favorites.filter((favorite) => favorite.id !== show.id)
+    : [...favorites, {
+      id: show.id,
+      name: show.name,
+      premiered: show.premiered || null,
+      image: show.image ? { medium: show.image.medium || null } : null,
+    }];
+  saveFavorites(nextFavorites);
+}
+
+function renderShowsFromCurrentSearch() {
+  if (currentSearchShows.length) renderShows(currentSearchShows.map((show) => ({ show })));
+}
+
+let currentSearchShows = [];
 
 async function loadEpisodes(show) {
   const request = startRequest();

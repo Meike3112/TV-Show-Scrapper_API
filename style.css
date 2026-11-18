@@ -86,6 +86,54 @@ h1 span {
   padding: 26px;
 }
 
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #ededf4;
+}
+
+.tab-button {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-button[aria-selected="true"] {
+  background: #fff;
+  color: var(--purple);
+  box-shadow: 0 2px 8px rgba(37, 39, 68, 0.08);
+}
+
+.favorites-count {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(102, 88, 211, 0.11);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-panel {
+  margin-top: 16px;
+}
+
 .search-panel h2,
 .section-heading h2 {
   margin-bottom: 18px;
@@ -180,20 +228,34 @@ input:focus-visible {
 
 .show-card {
   display: flex;
-  width: 100%;
   min-height: 132px;
   padding: 14px;
   gap: 15px;
-  text-align: left;
   color: var(--ink);
-  cursor: pointer;
-  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .show-card:hover {
-  transform: translateY(-2px);
   border-color: #c9c3ff;
   box-shadow: 0 14px 30px rgba(37, 39, 68, 0.09);
+}
+
+.show-select {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  padding: 0;
+  gap: 15px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.show-select:hover .show-info strong {
+  color: var(--purple-dark);
 }
 
 .show-poster {
@@ -220,6 +282,34 @@ input:focus-visible {
 .show-info span {
   color: var(--muted);
   font-size: 0.88rem;
+}
+
+.favorite-toggle {
+  align-self: flex-start;
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--purple);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.favorite-toggle:hover {
+  border-color: #c9c3ff;
+  background: #f8f7ff;
+}
+
+.empty-favorites {
+  padding: 22px;
+  border: 1px dashed #d8d8e6;
+  border-radius: 16px;
+  color: var(--muted);
+  line-height: 1.6;
+  text-align: center;
 }
 
 .season-card {
@@ -289,6 +379,20 @@ footer {
   .search-panel {
     padding: 20px;
     border-radius: 16px;
+  }
+
+  .show-card {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .show-select {
+    gap: 10px;
+  }
+
+  .favorite-toggle {
+    padding: 7px;
+    font-size: 0.76rem;
   }
 
   .search-controls {
