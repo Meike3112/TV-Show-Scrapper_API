@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6fa">
+    <title>Serien-Episoden finden</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <p class="eyebrow">TVMAZE SERIEN-LEXIKON</p>
+        <h1>Deine nächste Serie,<br><span>Folge für Folge.</span></h1>
+        <p class="intro">Finde eine TV-Serie und entdecke alle Episoden übersichtlich nach Staffeln sortiert.</p>
+      </header>
+
+      <section class="search-panel" aria-labelledby="search-heading">
+        <h2 id="search-heading">Serie suchen</h2>
+        <form id="search-form" class="search-form">
+          <label for="show-query">Name der TV-Serie</label>
+          <div class="search-controls">
+            <input
+              id="show-query"
+              name="query"
+              type="search"
+              placeholder="Zum Beispiel: The Office"
+              autocomplete="off"
+              required
+            >
+            <button id="search-button" type="submit">Suchen</button>
+          </div>
+        </form>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="results-section" class="results-section" aria-labelledby="results-heading" hidden>
+        <div class="section-heading">
+          <p class="eyebrow">AUSWAHL</p>
+          <h2 id="results-heading">Welche Serie meinst du?</h2>
+        </div>
+        <div id="show-results" class="show-results"></div>
+      </section>
+
+      <section id="episodes-section" class="episodes-section" aria-labelledby="episodes-heading" hidden>
+        <div class="section-heading">
+          <p class="eyebrow">EPISODENÜBERSICHT</p>
+          <h2 id="episodes-heading"></h2>
+        </div>
+        <div id="episode-seasons" class="episode-seasons"></div>
+      </section>
+
+      <footer>Seriendaten bereitgestellt von TVmaze</footer>
+    </main>
+  </body>
+</html>
