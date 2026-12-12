@@ -6,7 +6,7 @@
 
 ## Summary
 
-The published `main` branch contains the static TV series lookup app, a README, and ignore rules. No likely credentials or personal identifiers were found in the current project files or locally reachable commit contents by the pattern checks described below. This is not proof that the project or all copies of its history are free of sensitive information.
+As of the audit date, the published `main` branch contained the static TV series lookup app, a README, and ignore rules. The pattern checks described below found no likely credentials or personal identifiers in the project files or locally reachable commit contents at that time. This is not proof that the project or all copies of its history are free of sensitive information.
 
 ## What was checked
 
@@ -22,7 +22,7 @@ The published `main` branch contains the static TV series lookup app, a README, 
 
 ### Sensitive information
 
-- **Current project content:** No likely secret or personal-identifier patterns were found by the checks above. Scanning is heuristic and can miss sensitive data.
+- **Project content at the audit date:** No likely secret or personal-identifier patterns were found by the checks above. Scanning is heuristic and can miss sensitive data.
 - **Published Git history:** Two earlier commits on `main` used non-GitHub-noreply author and committer addresses. The history was rewritten to use the account's GitHub noreply address and pushed. At the audit snapshot, all three commits on published `main` used GitHub noreply addresses. The original addresses are intentionally omitted.
 - **Local-only history:** At the time of this audit, 11 local agent-checkpoint refs had non-GitHub-noreply author/committer metadata. They are not part of the published `main` branch and were not pushed. Do not use a mirror push that publishes every local ref. Their exact metadata is intentionally omitted.
 
@@ -35,7 +35,7 @@ The published `main` branch contains the static TV series lookup app, a README, 
 
 ### Documentation and attribution
 
-- **README follow-up review (2026-12-12):** The README has since been updated to describe data collection and persistence in the first person, add screenshots for the main user interactions, and give explicit installation, dependency, configuration, and run instructions. Its learning and challenge sections now describe AI-assisted work and the implemented handling of overlapping requests and incomplete API data. The assistance section states that AI was used throughout implementation in VS Code and that no tutorials or externally copied code are known to have been used.
+- **README follow-up review (2026-12-12):** The README has since been updated to describe data collection and persistence in the first person, add screenshots for the main user interactions, and give explicit installation, dependency, configuration, and run instructions. Its learning and challenge sections describe AI-assisted work and the application's handling of overlapping requests and incomplete API data. It also documents the decision not to add a code license for this course project and states that AI was used throughout implementation in VS Code; no tutorials or externally copied code are known to have been used.
 - The interface links its TVmaze attribution to TVmaze. The README records the API documentation's CC BY-SA 4.0 statement, documented API rate limit, and permission to link directly to the image CDN.
 - README and ignore-rule changes, plus the attribution link, were published in commit `8d11efa`.
 
@@ -50,7 +50,7 @@ The published `main` branch contains the static TV series lookup app, a README, 
 
 ## Limitations of this audit
 
-- The original technical audit was conducted on 2026-11-28. The README content was reviewed again on 2026-12-12, but the original scans and technical checks were not repeated as part of that documentation follow-up.
+- The original technical audit and its scans describe the repository state as of 2026-11-28. The README and this audit document were subsequently updated on 2026-12-12.
 - The app and its network requests were not executed. API availability, browser behavior, and runtime handling were not tested.
 - Pattern scans cannot prove the absence of secrets or personal data.
 - The published branch was checked, but forks, other users' clones, caches, and the continued availability of old commit objects by hash could not be verified.

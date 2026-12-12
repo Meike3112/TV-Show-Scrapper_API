@@ -38,7 +38,7 @@ This is a static web app with no package manifest, third-party JavaScript depend
 
 ### Installation
 
-I need Git and Python 3 to clone the project and run it locally. Clone or download the repository, then open a terminal in the project directory:
+To clone the repository, I need Git. Alternatively, I can download the repository without Git. To use the run instructions below, I need Python 3. After cloning or downloading the project, I open a terminal in its directory:
 
 ```sh
 git clone https://github.com/Meike3112/TV-Show-Scrapper_API.git
@@ -63,7 +63,7 @@ The [TVmaze API documentation](https://www.tvmaze.com/api#licensing) states that
 
 The public API documents a rate limit of at least 20 calls per 10 seconds per IP address, with possible stricter limits in some circumstances. It recommends backing off and retrying after HTTP 429 responses. This app does not automatically retry rate-limited requests.
 
-The TVmaze API data license does not set a license for this app's source code. This repository has no `LICENSE` file, so the code's reuse permissions remain unspecified. Choose and add a code license only if you intend to grant those permissions. Check TVmaze's current terms before deployment, as they may change.
+The TVmaze API data license does not set a license for this app's source code. This is a university project for the Applied Programming and AI course, and I do not plan to reuse the projects after the course, so I have decided not to add a code license. Because this repository has no `LICENSE` file, reuse permissions for the source code remain unspecified. Check TVmaze's current terms before deployment, as they may change.
 
 ## Learning
 
@@ -73,17 +73,17 @@ I also learned how an API works. In this project, I send a search query or a TVm
 
 Working with external TVmaze data also showed me that API results can be incomplete or unavailable. I learned that the interface should handle missing data and failed API requests with clear feedback, placeholder text, or hidden image elements.
 
-I also learned that multiple searches started in quick succession can produce outdated results. This can happen when a slower, earlier search finishes after a newer one. I addressed this in the application so that only the response from the most recent active search updates the interface.
+I also learned that multiple searches started in quick succession can produce outdated results. This can happen when a slower, earlier search finishes after a newer one. With AI assistance, I added handling so that only the response from the most recent active search updates the interface.
 
 ## Challenges and Solutions
 
 ### Handling multiple search requests
 
-A slower, earlier search could finish after a newer search and replace the newest results on the screen. To prevent outdated responses from changing the interface, I implemented request cancellation so that a new search aborts the previous network request. I also checked whether a response belonged to the currently active request and ignored responses from older searches.
+A slower, earlier search could finish after a newer search and replace the newest results on the screen. With AI assistance, I added request cancellation so that a new search aborts the previous network request. The application also checks whether a response belongs to the currently active request and ignores responses from older searches.
 
 ### Handling missing or invalid data
 
-Some TVmaze responses contain missing or incomplete information, such as poster images, premiere dates, or episode names. I checked whether optional values were available, displayed fallback text such as "Erscheinungsjahr unbekannt" or "Titel unbekannt," and hid poster images that were unavailable or could not be loaded. I also added clear status messages for failed API requests, although the application does not currently implement an automatic retry or backoff function.
+Some TVmaze responses contain missing or incomplete information, such as poster images, premiere dates, or episode names. With AI assistance, I added checks for optional values, fallback text such as "Erscheinungsjahr unbekannt" or "Titel unbekannt," and behavior that hides poster images that are unavailable or could not be loaded. The application also displays status messages when API requests fail, but it does not automatically retry or use a backoff function.
 
 ## Limitations and assistance
 
