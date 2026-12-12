@@ -35,14 +35,14 @@ The published `main` branch contains the static TV series lookup app, a README, 
 
 ### Documentation and attribution
 
-- The README covers the requested project purpose, data collection, persistence, user interaction, setup, learning, limitations, and assistance.
+- **README follow-up review (2026-12-12):** The README has since been updated to describe data collection and persistence in the first person, add screenshots for the main user interactions, and give explicit installation, dependency, configuration, and run instructions. Its learning and challenge sections now describe AI-assisted work and the implemented handling of overlapping requests and incomplete API data. The assistance section states that AI was used throughout implementation in VS Code and that no tutorials or externally copied code are known to have been used.
 - The interface links its TVmaze attribution to TVmaze. The README records the API documentation's CC BY-SA 4.0 statement, documented API rate limit, and permission to link directly to the image CDN.
 - README and ignore-rule changes, plus the attribution link, were published in commit `8d11efa`.
 
 ## Remaining issues and possible concerns
 
-- **No source-code license:** There is no `LICENSE` file, by deliberate choice. Public visibility is possible, but reuse permissions for this project's code remain unspecified.
-- **Original implementation provenance:** The project files do not establish whether tutorials, external code, or AI tools were used for the original implementation. The README discloses AI assistance for drafting the README and asks the maintainer to add any other sources if applicable.
+- **No source-code license:** I decided not to add a code license because this is a university project for the Applied Programming and AI course, and I do not plan to reuse the projects after the course. The repository has no `LICENSE` file, so code reuse permissions remain unspecified; the project being a course assignment does not itself state those permissions.
+- **Implementation assistance and sources:** The README now records that AI assistance was used throughout the implementation in VS Code, and that no tutorials or externally copied code are known to have been used. This reflects the project owner's account.
 - **Image rights:** TVmaze's API documentation permits direct linking to its image CDN. Rights beyond that documented hotlinking permission were not verified; do not copy or redistribute image files without checking their rights.
 - **Rate-limit handling:** The API documentation says limits may be stricter in some circumstances and recommends backing off after HTTP 429 responses. The app does not automatically retry; this is documented in the README.
 - **Tests:** No automated tests or build process are included.
@@ -50,6 +50,7 @@ The published `main` branch contains the static TV series lookup app, a README, 
 
 ## Limitations of this audit
 
+- The original technical audit was conducted on 2026-11-28. The README content was reviewed again on 2026-12-12, but the original scans and technical checks were not repeated as part of that documentation follow-up.
 - The app and its network requests were not executed. API availability, browser behavior, and runtime handling were not tested.
 - Pattern scans cannot prove the absence of secrets or personal data.
 - The published branch was checked, but forks, other users' clones, caches, and the continued availability of old commit objects by hash could not be verified.
