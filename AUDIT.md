@@ -1,8 +1,15 @@
 # Sanitized Publication Audit
 
 **Audit date:** 2026-11-28
+**Follow-up review:** 2026-12-12
+**Audit status:** Repeated audit performed after documentation and attribution changes
 **Scope:** Repository files, local Git state, and the published `main` branch
 **Handling:** No secret values or personal email addresses are reproduced here.
+
+## Audit history
+
+- **Initial audit (2026-11-28):** Checked the repository, local Git state, published `main` branch, sensitive-data patterns, ignore rules, README coverage, and TVmaze/API attribution.
+- **Follow-up audit (2026-12-12):** Re-opened the published project after documentation and attribution changes were made. Rechecked the updated README, screenshots, `.gitignore`, attribution link, repository state, and publication status to confirm that the relevant findings had been addressed.
 
 ## Summary
 
@@ -31,7 +38,7 @@ As of the audit date, the published `main` branch contained the static TV series
 - `.gitignore` is present and covers `.DS_Store`, `.env` files (while allowing `.env.example`), `node_modules`, `dist`, `coverage`, `.idea`, and swap files.
 - The project is a static browser app with no package manifest, third-party JavaScript dependencies, build step, API key, or required configuration. The README documents running it with Python 3's local HTTP server.
 - At the audit snapshot, the published tree contained `.gitignore`, `README.md`, `app.js`, `index.html`, and `style.css`.
-- The worktree was clean before this report was created. At creation, `audit.md` was new and had not yet been committed or pushed.
+- The worktree was clean before this report was created. At creation, `AUDIT.md` was new and had not yet been committed or pushed.
 
 ### Documentation and attribution
 
